@@ -374,6 +374,7 @@ void RestoreAll() {
 
 DWORD g_lastCount = 0;
 BYTE* g_modLevel = nullptr;  // the level the tracked nodes belong to
+DWORD g_modGen = 0;          // scc::LevelGen() when they were picked
 
 void Apply(BYTE* eng, float dt) {
     if (dt <= 0.f || dt > 0.5f) dt = 0.016f;
@@ -392,13 +393,20 @@ void Apply(BYTE* eng, float dt) {
         level = nullptr;
     }
     if (!Readable(level)) level = nullptr;
-    if (level != g_modLevel) {
-        // Map change / menu: the old actors are gone, nothing to restore.
+    // No controller this frame (loading, a transient null): keep the records and touch nothing. Only a
+    // different level, or a map load (which can reuse the address), means the old actors are gone.
+    if (!level) {
+        g_sgCount = 0;  // no floor scaling until the nodes are known again
+        return;
+    }
+    DWORD gen = scc::LevelGen();
+    if (level != g_modLevel || gen != g_modGen) {
         g_sgCount = 0;
         g_modCount = 0;
         RebuildHash();
         memset(g_players, 0, sizeof(g_players));
         g_modLevel = level;
+        g_modGen = gen;
     }
     if (!pawn || !level || !g_cfg.enable) {
         // Same level, but no local pawn (or switched off): give the game values back first, so the
@@ -597,6 +605,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
     }
+    if (!scc::InstallLevelGen()) Log("Map-load counter not hooked; map changes go by the level pointer only");
     Log("Hooks installed");
     return TRUE;
 }
