@@ -13,7 +13,6 @@ da=SKYGGEGLØD
 ru=СВЕЧЕНИЕ В ТЕНИ
 uk=СЯЙВО В ТІНІ
 zh=暗影发光
-ar=توهج الظل
 
 en=Your goggle and suit lights go dark in light and glow when you're hidden.
 fr=Les lumières de vos lunettes et de votre tenue s'éteignent à la lumière et brillent quand vous êtes caché.
@@ -27,7 +26,6 @@ da=Lysene på dine briller og din dragt slukker i lys og gløder, når du er skj
 ru=Огни очков и костюма гаснут на свету и светятся, когда вы в тени.
 uk=Вогні окулярів і костюма гаснуть на світлі й світяться, коли ви в тіні.
 zh=你的护目镜和战衣灯光在明处熄灭，隐蔽时发光。
-ar=تنطفئ أضواء نظارتك وبدلتك في الضوء وتتوهج عندما تختبئ.
 
 en=GLOW
 fr=LUEUR
@@ -41,7 +39,6 @@ da=GLØD
 ru=СВЕЧЕНИЕ
 uk=СЯЙВО
 zh=发光
-ar=التوهج
 
 en=ENABLED
 fr=ACTIVÉ
@@ -55,7 +52,6 @@ da=AKTIVERET
 ru=ВКЛЮЧЕНО
 uk=УВІМКНЕНО
 zh=启用
-ar=مفعل
 
 en=Turns the mod on or off.
 fr=Active ou désactive le mod.
@@ -69,7 +65,6 @@ da=Slår modden til eller fra.
 ru=Включает или выключает мод.
 uk=Вмикає чи вимикає мод.
 zh=开启或关闭此模组。
-ar=يشغل التعديل أو يوقفه.
 
 en=IN LIGHT
 fr=À LA LUMIÈRE
@@ -83,7 +78,6 @@ da=I LYS
 ru=НА СВЕТУ
 uk=НА СВІТЛІ
 zh=明处
-ar=في الضوء
 
 en=DARK
 fr=ÉTEINTE
@@ -97,7 +91,6 @@ da=MØRK
 ru=ТЕМНО
 uk=ТЕМНО
 zh=熄灭
-ar=مطفأ
 
 en=How bright the glow is when you're in light.
 fr=Intensité de la lueur quand vous êtes à la lumière.
@@ -111,7 +104,6 @@ da=Hvor kraftig gløden er, når du er i lys.
 ru=Яркость свечения, когда вы на свету.
 uk=Яскравість сяйва, коли ви на світлі.
 zh=你处于明处时的发光亮度。
-ar=شدة التوهج عندما تكون في الضوء.
 
 en=IN SHADOW
 fr=DANS L'OMBRE
@@ -125,7 +117,6 @@ da=I SKYGGE
 ru=В ТЕНИ
 uk=У ТІНІ
 zh=暗处
-ar=في الظل
 
 en=How bright the glow is when you're hidden.
 fr=Intensité de la lueur quand vous êtes caché.
@@ -139,7 +130,6 @@ da=Hvor kraftig gløden er, når du er skjult.
 ru=Яркость свечения, когда вы в тени.
 uk=Яскравість сяйва, коли ви в тіні.
 zh=你隐蔽时的发光亮度。
-ar=شدة التوهج عندما تكون مختبئا.
 
 en=FADE OUT
 fr=EXTINCTION
@@ -153,7 +143,6 @@ da=UDTONING
 ru=ЗАТУХАНИЕ
 uk=ЗГАСАННЯ
 zh=淡出
-ar=الخفوت
 
 en=INSTANT
 fr=INSTANTANÉ
@@ -167,7 +156,6 @@ da=STRAKS
 ru=МГНОВЕННО
 uk=МИТТЄВО
 zh=即时
-ar=فوري
 
 en=How fast the glow goes dark in light.
 fr=Vitesse à laquelle la lueur s'éteint à la lumière.
@@ -181,7 +169,6 @@ da=Hvor hurtigt gløden slukker i lys.
 ru=Как быстро гаснет свечение на свету.
 uk=Як швидко сяйво гасне на світлі.
 zh=在明处发光熄灭的速度。
-ar=سرعة انطفاء التوهج في الضوء.
 
 en=FADE IN
 fr=RALLUMAGE
@@ -195,7 +182,6 @@ da=INDTONING
 ru=ПОЯВЛЕНИЕ
 uk=ПОЯВА
 zh=淡入
-ar=الظهور
 
 en=How fast the glow comes back in shadow.
 fr=Vitesse à laquelle la lueur revient dans l'ombre.
@@ -209,7 +195,6 @@ da=Hvor hurtigt gløden vender tilbage i skygge.
 ru=Как быстро свечение возвращается в тени.
 uk=Як швидко сяйво повертається в тіні.
 zh=在暗处发光恢复的速度。
-ar=سرعة عودة التوهج في الظل.
 
 en=CARRIED GEAR
 fr=ÉQUIPEMENT PORTÉ
@@ -223,7 +208,6 @@ da=UDSTYR DU BÆRER
 ru=СНАРЯЖЕНИЕ
 uk=СПОРЯДЖЕННЯ
 zh=随身装备
-ar=العتاد المحمول
 
 en=Also dims glowing guns and gadgets you carry.
 fr=Atténue aussi les armes et gadgets lumineux que vous portez.
@@ -237,7 +221,6 @@ da=Dæmper også glødende våben og gadgets, du bærer.
 ru=Приглушает и светящееся оружие и гаджеты при вас.
 uk=Також приглушує світні зброю та гаджети при вас.
 zh=同时调暗你携带的发光枪械和道具。
-ar=يخفض أيضا توهج الأسلحة والأدوات التي تحملها.
 
 en=CO-OP PARTNER
 fr=ÉQUIPIER COOP
@@ -251,7 +234,6 @@ da=CO-OP-MAKKER
 ru=НАПАРНИК
 uk=НАПАРНИК
 zh=合作队友
-ar=الشريك التعاوني
 
 en=Also applies to your co-op partner's character.
 fr=S'applique aussi au personnage de votre équipier en coop.
@@ -265,4 +247,3 @@ da=Gælder også din co-op-makkers figur.
 ru=Действует и на персонажа напарника по кооперативу.
 uk=Діє також на персонажа вашого напарника.
 zh=同样作用于合作队友的角色。
-ar=ينطبق أيضا على شخصية شريكك في التعاوني.
