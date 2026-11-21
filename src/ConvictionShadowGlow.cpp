@@ -1,4 +1,5 @@
-// ConvictionShadowGlow - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionShadowGlow - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe
+// retail 1.04 and Ubisoft Connect 2015; addresses below are retail, the Ubisoft ones are in the tables).
 //
 // The glowing parts of the player's model (goggle lights, suit lights of every story / Deniable Ops
 // skin, glowing gear the player carries) go dark while the player stands in light and glow while
@@ -58,13 +59,14 @@ using scc::WriteCodeAtomic;
 namespace {
 
 // ---------------------------------------------------------------------------------------------
-// Addresses
+// Addresses (exe: retail 1.04, Ubisoft Connect 2015; struct offsets and LeadD3DRender / Lead3DEngine
+// RVAs are the same in both builds)
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD VT_GameEngine = 0x010B7FEC;
+const DWORD VT_GameEngine = scc::VA(0x010B7FEC, 0x010B8044);
 constexpr DWORD SLOT_Tick = 0x5C;                // void __thiscall(engine, float dt), ret 4
-constexpr DWORD FN_Tick = 0x0079F0D9;
+const DWORD FN_Tick = scc::VA(0x0079F0D9, 0x0079F601);
 constexpr DWORD SLOT_LocalController = 0x128;    // APlayerController* __thiscall(engine)
-constexpr DWORD FN_LocalController = 0x00796F8A;
+const DWORD FN_LocalController = scc::VA(0x00796F8A, 0x00797210);
 
 constexpr DWORD PC_Pawn = 0x388;
 constexpr DWORD ACTOR_Flags64 = 0x64;            // bit 0x100000: player pawn
@@ -81,18 +83,18 @@ constexpr DWORD NODE_Emissive = 0x154;           // float, emissive intensity mu
 constexpr DWORD RVA_GeomNodeVtbl = 0x3F75C;      // Lead3DEngine.dll (.?AUGeomNode@l3d@@)
 
 struct Sig {
-    DWORD va;
+    DWORD retail, ubi;
     const char* hex;
     const char* what;
 };
 const Sig kSigs[] = {
-    {FN_LocalController, "8B 81 9C 01 00 00 56 33 F6 3B C6 75", "GetLocalController"},
-    {FN_Tick, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", "UGameEngine::Tick"},
+    {0x00796F8A, 0x00797210, "8B 81 9C 01 00 00 56 33 F6 3B C6 75", "GetLocalController"},
+    {0x0079F0D9, 0x0079F601, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", "UGameEngine::Tick"},
     // light update: or [esi+0A3Ch],200h after "filter in" (hidden); and [esi+0A3Ch],0FFFFFDFFh after "filter out"
-    {0x0056D4D7, "81 8E 3C 0A 00 00 00 02 00 00", "light update: hidden set"},
-    {0x0056D4FB, "81 A6 3C 0A 00 00 FF FD FF FF", "light update: hidden clear"},
+    {0x0056D4D7, 0x0056D9FE, "81 8E 3C 0A 00 00 00 02 00 00", "light update: hidden set"},
+    {0x0056D4FB, 0x0056DA22, "81 A6 3C 0A 00 00 FF FD FF FF", "light update: hidden clear"},
     // light update entry: test byte [esi+0A44h],40h
-    {0x0056D3EA, "F6 86 44 0A 00 00 40", "light update: system test"},
+    {0x0056D3EA, 0x0056D911, "F6 86 44 0A 00 00 40", "light update: system test"},
 };
 
 // LeadD3DRender: the emissive material setup reads [[ctx]+0x154] (checked, not patched).
@@ -485,9 +487,12 @@ void __fastcall Hook_Tick(BYTE* eng, void* edx, float dt) {
             HMODULE r = GetModuleHandleA("LeadD3DRender.dll");
             if (r) {
                 g_renderChecked = true;
-                g_renderOk = true;
+                int rb = scc::RenderBuild(r);
+                g_renderOk = rb != 0;
+                if (rb) Log("LeadD3DRender.dll: %s", scc::BuildName(rb));
+                else Log("LeadD3DRender.dll is an unknown build: plugin off");
                 for (const DllSig& s : kRenderSigs)
-                    if (!CheckBytes(reinterpret_cast<DWORD>(r) + s.rva, s.hex)) {
+                    if (rb && !CheckBytes(reinterpret_cast<DWORD>(r) + s.rva, s.hex)) {
                         Log("LeadD3DRender signature mismatch at +%05lX (%s): plugin off", s.rva, s.what);
                         g_renderOk = false;
                     }
@@ -522,12 +527,18 @@ void __fastcall Hook_Tick(BYTE* eng, void* edx, float dt) {
 // Install
 // ---------------------------------------------------------------------------------------------
 bool Install() {
+    if (!scc::GameBuild()) {
+        Log("Not available on %s", scc::BuildName(scc::GameBuild()));
+        return false;
+    }
     bool ok = true;
-    for (const Sig& s : kSigs)
-        if (!CheckBytes(s.va, s.hex)) {
-            Log("Signature mismatch at %08lX (%s)", s.va, s.what);
+    for (const Sig& s : kSigs) {
+        DWORD va = scc::VA(s.retail, s.ubi);
+        if (!CheckBytes(va, s.hex)) {
+            Log("Signature mismatch at %08lX (%s)", va, s.what);
             ok = false;
         }
+    }
     HMODULE eng3d = GetModuleHandleA("Lead3DEngine.dll");
     if (!eng3d) {
         Log("Lead3DEngine.dll not loaded");
@@ -601,6 +612,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     Log("ConvictionShadowGlow 3 loaded: Enable=%d Lit=%.0f%% Dark=%.0f%% FadeOut=%.2fs FadeIn=%.2fs Gear=%d CoopPartner=%d",
         g_cfg.enable, g_cfg.lit * 100.f, g_cfg.dark * 100.f, g_cfg.fadeToDark, g_cfg.fadeToLight, g_cfg.gear,
         g_cfg.allPlayers);
+    Log("Game build: %s", scc::BuildName(scc::GameBuild()));
     if (!Install()) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
